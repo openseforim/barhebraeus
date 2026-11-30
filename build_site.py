@@ -64,9 +64,8 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac+Eastern&family=Noto+Serif+Hebrew&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Syriac+Eastern&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
 <style>{css}</style>
-<script>var osT=localStorage.getItem('os-theme');osT&&osT!='auto'&&document.documentElement.setAttribute('data-theme',osT)</script>
 <link rel="stylesheet" href="/assets/os.css">
 <script src="/assets/os.js" defer></script>
 </head><body><main>"""
@@ -153,14 +152,15 @@ if __name__ == "__main__":
 
 
 # --- Open Seforim post-build: canonical and social tags, descriptions, lang, CSS/JS version stamps.
-# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); skipped if that clone is missing.
+# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); the build stops if it is missing or fails.
 def _os_postbuild():
     import subprocess
     from pathlib import Path as _P
     claude = _P(__file__).resolve().parents[1]
     tool = claude / "openseforim-site" / "tools" / "postbuild.py"
-    if tool.exists():
-        subprocess.run([sys.executable, str(tool), "barhebraeus", str(claude / "barhebraeus-chronography/docs")], check=False)
+    if not tool.exists():
+        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
+    subprocess.run([sys.executable, str(tool), "barhebraeus", str(claude / "barhebraeus-chronography/docs")], check=True)
 
 
 if __name__ == "__main__":
