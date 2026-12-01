@@ -117,6 +117,22 @@ def page_html(p: int, prev: int | None, nxt: int | None) -> str:
             f'<table class="lines"><thead class="vh"><tr>{"<th scope=\"col\">English</th>" if tr else ""}<th scope="col">Hebrew letters</th><th scope="col">Syriac</th><th scope="col">Segment</th></tr></thead><tbody>{"".join(rows)}</tbody></table><nav class="pages">{nav}</nav></main></body></html>')
 
 
+def toc_html(pages: list[int], size: int = 50) -> str:
+    """The contents, in the shared layout (openseforim-site/tools/toc.py): closed groups of 50 pages, one line per
+    page. (The work's own divisions, the eleven dynasties, can only be read
+    from the OCR'd running heads, which are too noisy to place them.)"""
+    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
+    import toc
+    groups = []
+    for lo in range(1, max(pages) + 1, size):
+        hi = min(lo + size - 1, max(pages))
+        ps = [p for p in pages if lo <= p <= hi]
+        if ps:
+            items = [{"href": f"p{p:03d}.html", "n": "", "title": f"Page {p}"} for p in ps]  # page starts are mid-sentence: no snippet
+            groups.append({"title": f"pp. {lo}–{hi}", "open": False, "sections": [{"label": "", "items": items}]})
+    return toc.render(groups, label="Pages")
+
+
 def build() -> None:
     DOCS.mkdir(exist_ok=True)
     pages = sorted(int(p.stem[1:]) for p in TEXT.glob("p*.txt"))
@@ -124,9 +140,12 @@ def build() -> None:
         prev = pages[k - 1] if k else None
         nxt = pages[k + 1] if k + 1 < len(pages) else None
         (DOCS / f"p{p:03d}.html").write_text(page_html(p, prev, nxt), encoding="utf-8")
-    links = " ".join(f'<a href="p{p:03d}.html">{p}</a>' for p in pages)
+    contents = toc_html(pages)
     index = HEAD.format(title="Barhebraeus, Chronography (ed. Bedjan 1890): Syriac text", css=CSS, desc="OCR of Bedjan's edition of Barhebraeus' Chronicon Syriacum (1890), with a transliteration into Hebrew letters.") + f"""
 <h1>Barhebraeus, <i>Chronography</i> (ed. Bedjan, 1890)</h1>
+<p class="muted">The Syriac text page by page, with a transliteration into Hebrew letters and an English guide translation.</p>
+{contents}
+<details class="os-edition"><summary>About this edition: the text, the OCR, the translation and how good it is</summary>
 <p class="muted">{len(pages)} of 599 pages · 20-Nov-2026</p>
 <p>The secular part of the history of Gregory Barhebraeus (1226–1286), in Paul Bedjan's vocalised edition, <i>Gregorii
 Barhebraei Chronicon Syriacum</i> (Paris 1890), from the <a href="https://archive.org/details/{ITEM}">University of Toronto scan</a>.
@@ -140,7 +159,7 @@ a guide to the content, not a scholarly translation. {{OCR?}} marks a place wher
 reading was compared with a text of the same passage made from two other prints in another script: 55 of 58 words were the same. The
 vowel points, the page headers and the notes have not been checked. Method and code:
 <a href="https://github.com/openseforim/barhebraeus">github.com/openseforim/barhebraeus</a>.</p>
-<h2>Pages</h2><nav class="pages">{links}</nav>
+</details>
 </main></body></html>"""
     (DOCS / "index.html").write_text(index, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
