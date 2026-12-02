@@ -1,4 +1,6 @@
-# barhebraeus-chronography
+# Barhebraeus, *Chronography*: the Syriac text (Bedjan 1890)
+
+**Read it online: <https://openseforim.org/barhebraeus/>**
 
 Cite as: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24458149.svg)](https://doi.org/10.5281/zenodo.24458149) (Zenodo; this DOI always points to the newest release)
 
