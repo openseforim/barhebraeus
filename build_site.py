@@ -118,11 +118,10 @@ def page_html(p: int, prev: int | None, nxt: int | None) -> str:
 
 
 def toc_html(pages: list[int], size: int = 50) -> str:
-    """The contents, in the shared layout (openseforim-site/tools/toc.py): closed groups of 50 pages, one line per
+    """The contents, in the shared layout (the build kit, oskit.toc): closed groups of 50 pages, one line per
     page. (The work's own divisions, the eleven dynasties, can only be read
     from the OCR'd running heads, which are too noisy to place them.)"""
-    sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-    import toc
+    from oskit import toc  # the shared build kit (openseforim/kit, module oskit.toc)
     groups = []
     for lo in range(1, max(pages) + 1, size):
         hi = min(lo + size - 1, max(pages))
@@ -171,15 +170,12 @@ if __name__ == "__main__":
 
 
 # --- Open Seforim post-build: canonical and social tags, descriptions, lang, CSS/JS version stamps.
-# The tool lives in the org site clone (openseforim-site/tools/postbuild.py); the build stops if it is missing or fails.
+# The tool is in the build kit (oskit.postbuild, repo openseforim/kit); the build stops if it fails.
 def _os_postbuild():
     import subprocess
     from pathlib import Path as _P
     claude = _P(__file__).resolve().parents[1]
-    tool = claude / "openseforim-site" / "tools" / "postbuild.py"
-    if not tool.exists():
-        sys.exit(f"Open Seforim postbuild not found: {tool} (clone openseforim-site beside this repo)")
-    subprocess.run([sys.executable, str(tool), "barhebraeus", str(claude / "barhebraeus-chronography/docs")], check=True)
+    subprocess.run([sys.executable, "-m", "oskit.postbuild", "barhebraeus", str(claude / "barhebraeus-chronography/docs")], check=True)
 
 
 if __name__ == "__main__":
