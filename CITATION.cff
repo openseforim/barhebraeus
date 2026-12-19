@@ -9,10 +9,18 @@ abstract: "Bedjan's edition of the Chronicon Syriacum (1890), read by OCR, with 
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/barhebraeus/"
 repository-code: "https://github.com/openseforim/barhebraeus"
+languages:
+  - syc
 keywords:
   - "Judaica"
   - "Hebrew"
   - "digital humanities"
   - "translation"
   - "digital edition"
+  - "Barhebraeus"
+  - "Chronicon Syriacum"
+  - "Syriac chronicle"
+  - "Paul Bedjan"
+  - "OCR"
+  - "Syriac"
 doi: "10.5281/zenodo.24458149"
