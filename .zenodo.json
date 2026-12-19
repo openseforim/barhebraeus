@@ -2,7 +2,7 @@
   "title": "Barhebraeus, Chronography: reading edition",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Bedjan's edition of the Chronicon Syriacum (1890), read by OCR, with a transliteration into Hebrew letters.</p><p>Kraken OCR with Beth Mardutho's Qoruyo models for East Syriac.</p><p>Read online: <a href=\"https://openseforim.org/barhebraeus/\">https://openseforim.org/barhebraeus/</a></p>",
+  "description": "<p>Bedjan's edition of the Chronicon Syriacum (1890), read by OCR, with a transliteration into Hebrew letters.</p><p>Kraken OCR with Beth Mardutho's Qoruyo models for East Syriac.</p><p>Language: Syriac text (ISO 639-3: syc).</p><p>Read online: <a href=\"https://openseforim.org/barhebraeus/\">https://openseforim.org/barhebraeus/</a></p>",
   "creators": [
     {
       "name": "Brand, Ezra"
@@ -15,9 +15,15 @@
     "Hebrew",
     "digital humanities",
     "translation",
-    "digital edition"
+    "digital edition",
+    "Barhebraeus",
+    "Chronicon Syriacum",
+    "Syriac chronicle",
+    "Paul Bedjan",
+    "OCR",
+    "Syriac"
   ],
-  "language": "eng",
+  "language": "syc",
   "related_identifiers": [
     {
       "identifier": "https://openseforim.org/barhebraeus/",
